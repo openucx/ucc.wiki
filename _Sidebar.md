@@ -1,2 +1,2 @@
 * [[Home]]
-* [[UCC Working Group]]
+* [[UCC Working Group| UCF Collectives Working Group]]
