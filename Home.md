@@ -1,0 +1,16 @@
+# UCC Wiki
+
+Welcome to the UCC wiki.  This wiki is used to organize the UCC community and provide information to the UCC users, developers, and maintainers.
+
+# Documents
+* UCC specification
+* Release documents
+* Roadmap
+
+# Working Group
+
+The collectives working group focusses on developing collectives’ interfaces and its library implementation that is flexible, complete, and feature-rich for current and emerging programming models and runtimes.
+
+* Manjunath Gorentla Venkata (NVIDIA)(Co-chair)
+* Sameh S Sharkawi (IBM)(Co-chair)
+* Alex Margolin (Huawei)(Vice Chair)
