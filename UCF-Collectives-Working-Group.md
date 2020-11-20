@@ -25,6 +25,9 @@ ______________________________________________________________________________
 ## Active Topics 
 
 * [UCC Collectives API](https://github.com/manjugv/ucc_wg_public/blob/master/docs/UCC_V1.0_API_Draft_gorentla.pdf)
+* PR and Issues
+
+## Experimental Implementations 
 * XUCG Collectives (https://github.com/openucx/xucg)
 * XCCL Collectives (https://github.com/openucx/xccl) 
 
