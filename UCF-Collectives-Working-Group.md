@@ -12,7 +12,7 @@ Co-chairs : Manjunath Gorentla Venkata, Sameh Sharkwai, Alex Margolin
 
 ## Weekly Meeting Information
 
-On Wednesdays alternating between Noon PT and 11:AM PT (starting March 18th, 2020)
+On Wednesdays 10:00 AM PT
 
 # Telecon Info
 
