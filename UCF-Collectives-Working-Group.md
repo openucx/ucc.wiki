@@ -1,14 +1,14 @@
 ## Topic Areas
 
-The collectives working group focusses on developing collectives’ interfaces that is flexible, complete, and feature-rich for current and emerging programming models and runtimes.
+The UCC working group focusses on developing collectives’ interfaces that is flexible, complete, and feature-rich for current and emerging programming models and runtimes.
  
-The collectives working group is led by Sameh S Sharkawi (IBM), Alex Margolin (Huawei), and Manjunath Gorentla Venkata (Mellanox).
+The UCC working group is led by Manjunath Gorentla Venkata (NVIDIA) and Alex Margolin (Huawei)
 
 ## Organization and Contact Information
 
 Mailing list: ucx-group@elist.ornl.gov 
 
-Co-chairs : Manjunath Gorentla Venkata, Sameh Sharkwai, Alex Margolin
+Co-chairs : Manjunath Gorentla Venkata, and Alex Margolin
 
 ## Weekly Meeting Information
 
