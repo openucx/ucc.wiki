@@ -4,6 +4,7 @@
 4. How to compile and run UCC with Open MPI?
 5. How to compile and run UCC with PyTorch?
 6. What is TL scoring and how to select a certain TL? 
+
 env var pattern: UCC_<TL/CL>_<NAME>_SCORE=token1#token2#...#tokenn, '#' separated list of tokens
 where
 token=coll_type:msg_range:mem_type:team_size:score:alg - a ':' separated list of qualifiers.
