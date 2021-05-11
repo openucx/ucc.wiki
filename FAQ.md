@@ -5,7 +5,7 @@
 5. How to compile and run UCC with PyTorch?
 6. What is TL scoring and how to select a certain TL? 
 
-env var pattern: UCC_<TL/CL>_<NAME>_SCORE=token1#token2#...#tokenn, '#' separated list of tokens
+env var pattern: UCC_<TL/CL>_<NAME>_TUNE=token1#token2#...#tokenn, '#' separated list of tokens
 where
 token=coll_type:msg_range:mem_type:team_size:score:alg - a ':' separated list of qualifiers.
 Each qualifier is optional. The only requirement is that either "score" or "alg" is provided.
