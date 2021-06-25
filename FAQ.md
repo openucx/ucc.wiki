@@ -1,9 +1,15 @@
-#### 1. What is UCC?
-#### 2. What are important components of UCC reference implementation?
-#### 3. How can I contribute?
-#### 4. How to compile and run UCC with Open MPI?
-#### 5. How to compile and run UCC with PyTorch?
-#### 6. What is TL scoring and how to select a certain TL? 
+### 1. What is UCC?
+
+  UCC is a collective communication operations API and library that is flexible, complete, and feature-rich for current and emerging programming models and runtimes.
+
+### 2. What are important components of UCC reference implementation?
+
+Please refer https://github.com/openucx/ucc/blob/master/docs/images/ucc_components.png
+
+### 3. How can I contribute?
+### 4. How to compile and run UCC with Open MPI?
+### 5. How to compile and run UCC with PyTorch?
+### 6. What is TL scoring and how to select a certain TL? 
 
 `env var pattern: UCC_<TL/CL>_<NAME>_TUNE=token1#token2#...#tokenn, '#'` separated list of tokens
 where `token=coll_type:msg_range:mem_type:team_size:score:alg - a ':'` separated list of qualifiers.
@@ -23,4 +29,4 @@ Each qualifier is optional. The only requirement is that either "score" or "alg"
  * UCC_TL_UCP_TUNE=bcast:0-4K:cuda:0,bcast:65k-1M:[25-100]:cuda:inf - disable UCP bcast on cuda buffers for msg sizes 0-4K and force UCP bcast on cuda buffers for msg sizes 65K-1M only for teams with 25-100 ranks
  * UCC_TL_UCP_TUNE=allreduce:0-4K:@0,allreduce:4K-inf:@sra_knomial - for TL_UCP set allreduce algorithm to 0 for msg range 0-4K and to 1 (sra_knomial) for 4k-inf.
 
-#### 7. What are dependencies for UCC?
+### 7. What are dependencies for UCC?
