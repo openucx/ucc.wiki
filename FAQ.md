@@ -6,8 +6,15 @@
 
 Please refer https://github.com/openucx/ucc/blob/master/docs/images/ucc_components.png
 
-### 3. How can I contribute?
+### 3. How can I participate?
+* Propose features, discuss issues, review design and code on GitHub
+* Participate in the weekly working group meetings
+* Mailing list: https://elist.ornl.gov/mailman/listinfo/ucx-group)
+
 ### 4. How to compile and run UCC with Open MPI?
+
+Please refer : https://github.com/openucx/ucc#open-mpi-and-ucc-collectives
+
 ### 5. How to compile and run UCC with PyTorch?
 ### 6. What is TL scoring and how to select a certain TL? 
 
@@ -30,3 +37,8 @@ Each qualifier is optional. The only requirement is that either "score" or "alg"
  * UCC_TL_UCP_TUNE=allreduce:0-4K:@0,allreduce:4K-inf:@sra_knomial - for TL_UCP set allreduce algorithm to 0 for msg range 0-4K and to 1 (sra_knomial) for 4k-inf.
 
 ### 7. What are dependencies for UCC?
+
+It depends on the system configuration, the workload that uses UCC, and TLs/CLs the user wants to enable. 
+ * UCX
+ * NCCL
+ * Doxygen
