@@ -2,13 +2,13 @@
 
 The UCC working group focusses on developing collectives’ interfaces that is flexible, complete, and feature-rich for current and emerging programming models and runtimes.
  
-The UCC working group is led by Manjunath Gorentla Venkata (NVIDIA) and Alex Margolin (Huawei)
+The UCC working group is led by Manjunath Gorentla Venkata (NVIDIA)
 
 ## Organization and Contact Information
 
 Mailing list: ucx-group@elist.ornl.gov 
 
-Co-chairs : Manjunath Gorentla Venkata, and Alex Margolin
+Chair: Manjunath Gorentla Venkata
 
 ## Weekly Meeting Information
 
