@@ -21,6 +21,7 @@ Control includes: ucc_base_lib_iface_t, ucc_base_context_iface_t, ucc_base_team_
 * lib: tl library object constructor/destructor and get_lib_attr
 * context: tl context object constructor/destructor and get_context_attr
 * team: tl team constructor/destructor, team_create_test
+
 Data includes: ucc_base_coll_iface_t
 * coll: collective_init
 
