@@ -182,3 +182,80 @@ ucc_status_t ucc_tl_new_get_context_attr(const ucc_base_context_t *context,
     return UCC_OK;
 }
 ```
+### tl_new_team.c
+1. constructor/destructor
+Team constructor call is executed when user of UCC API calls ucc_team_create_post. The call must be non-blocking. If any exchange among participants is required during team creation, then it must be initiated and progressed from ucc_team_create_test in a non-blocking fashion (see tl_nccl as example of such oob exchange).
+```
+UCC_CLASS_INIT_FUNC(ucc_tl_new_team_t, ucc_base_context_t *tl_context,
+                    const ucc_base_team_params_t *params)
+{
+    ucc_tl_new_context_t *ctx =
+        ucc_derived_of(tl_context, ucc_tl_new_context_t);
+    UCC_CLASS_CALL_SUPER_INIT(ucc_tl_team_t, &ctx->super, params->team);
+    self->status             = UCC_INPROGRESS;
+    tl_info(tl_context->lib, "posted tl team: %p", self);
+    return UCC_OK;
+}
+
+UCC_CLASS_CLEANUP_FUNC(ucc_tl_new_team_t)
+{
+    tl_info(self->super.super.context->lib, "finalizing tl team: %p", self);
+}
+
+UCC_CLASS_DEFINE_DELETE_FUNC(ucc_tl_new_team_t, ucc_base_team_t);
+UCC_CLASS_DEFINE(ucc_tl_new_team_t, ucc_tl_team_t);
+
+ucc_status_t ucc_tl_new_team_destroy(ucc_base_team_t *tl_team)
+{
+    UCC_CLASS_DELETE_FUNC_NAME(ucc_tl_new_team_t)(tl_team);
+    return UCC_OK;
+}
+
+ucc_status_t ucc_tl_new_team_create_test(ucc_base_team_t *tl_team)
+{
+    ucc_tl_new_team_t    *team = ucc_derived_of(tl_team, ucc_tl_new_team_t);
+    ucc_tl_new_context_t *ctx  = UCC_TL_NEW_TEAM_CTX(team);
+
+   /* ... TEST OOB Exchange for completion and proceed */
+
+    tl_info(tl_team->context->lib, "initialized tl team: %p", team);
+    team->status = UCC_OK;
+    return UCC_OK;
+}
+```
+2. ucc_tl_new_get_scores 
+get_scores function defines how this TL will be selected over other TLs. The function must return the score data structure that describes which collectives are supported by TL, which init function to be used for them and what score is assigned. Below is example of a simple score map with default TL score:
+```
+ucc_status_t ucc_tl_new_team_get_scores(ucc_base_team_t   *tl_team,
+                                        ucc_coll_score_t **score_p)
+{
+    ucc_tl_new_team_t *team = ucc_derived_of(tl_team, ucc_tl_new_team_t);
+    ucc_tl_new_lib_t  *lib  = UCC_TL_NEW_TEAM_LIB(team);
+    ucc_coll_score_t  *score;
+    ucc_status_t       status;
+    unsigned           i;
+    /* There can be a different logic for different coll_type/mem_type.
+       Right now just init everything the same way. */
+    status = ucc_coll_score_build_default(tl_team, UCC_TL_NEW_DEFAULT_SCORE,
+                              ucc_tl_new_coll_init, UCC_TL_NEW_SUPPORTED_COLLS,
+                              NULL, 0, &score);
+    if (UCC_OK != status) {
+        return status;
+    }
+
+    if (strlen(lib->super.super.score_str) > 0) {
+        status = ucc_coll_score_update_from_str(
+           lib->super.super.score_str, score, team->size, NULL,
+           &team->super.super, UCC_TL_NEW_DEFAULT_SCORE, NULL);
+
+        /* If INVALID_PARAM - User provided incorrect input - try to proceed */
+        if ((status < 0) && (status != UCC_ERR_INVALID_PARAM) &&
+            (status != UCC_ERR_NOT_SUPPORTED)) {
+            goto err;
+        }
+    }
+    *score_p = score;
+    return UCC_OK;
+}
+```
+Firstly, you define default range with default UCC_TL_NEW_DEFAULT_SCORE (score must be defined in tl_new.h and must differ from default scores of other TLs). Secondly, function applies change to the score parsing UCC_TL_NEW_TUNE param.
