@@ -140,3 +140,45 @@ ucc_status_t ucc_tl_new_get_lib_attr(const ucc_base_lib_t *lib, /* NOLINT */
     return UCC_OK;
 }
 ```
+
+### tl_new_context.c
+1. constructor/destructor
+Usually context contains some common resources of a TL, like mpool of tasks data structures. In such case those resources are initialized/released in the tl context constructor/destructor.
+```
+UCC_CLASS_INIT_FUNC(ucc_tl_new_context_t,
+                    const ucc_base_context_params_t *params,
+                    const ucc_base_config_t *config)
+{
+    ucc_tl_new_context_config_t *tl_new_config =
+        ucc_derived_of(config, ucc_tl_new_context_config_t);
+    UCC_CLASS_CALL_SUPER_INIT(ucc_tl_context_t, tl_new_config->super.tl_lib,
+                              params->context);
+    memcpy(&self->cfg, tl_new_config, sizeof(*tl_new_config));
+    tl_info(self->super.super.lib, "initialized tl context: %p", self);
+    return UCC_OK;
+}
+UCC_CLASS_CLEANUP_FUNC(ucc_tl_new_context_t)
+{
+    tl_info(self->super.super.lib, "finalizing tl context: %p", self);
+}
+
+UCC_CLASS_DEFINE(ucc_tl_new_context_t, ucc_tl_context_t);
+
+```
+2. ucc_tl_new_get_context_attr
+Main attributes of a context is the address. TL may not have addressing information than TL_ADDR_LEN is 0. Otherwise the get attribute should implement ctx addr packing (see below) to automatically make TL address part of overall UCC EP address and make the exchange of addresses automatic.
+```
+ucc_status_t ucc_tl_new_get_context_attr(const ucc_base_context_t *context,
+                                         ucc_base_ctx_attr_t      *attr)
+{
+    ucc_tl_new_context_t *ctx = ucc_derived_of(context, ucc_tl_new_context_t);
+    if (attr->attr.mask & UCC_CONTEXT_ATTR_FIELD_CTX_ADDR_LEN) {
+        attr->attr.ctx_addr_len = TL_ADDR_LEN;
+    }
+    if (attr->attr.mask & UCC_CONTEXT_ATTR_FIELD_CTX_ADDR) {
+        memcpy(attr->attr.ctx_addr, TL_ADDRESS, TL_ADDR_LEN);
+    }
+    attr->topo_required = 0;
+    return UCC_OK;
+}
+```
