@@ -259,3 +259,143 @@ ucc_status_t ucc_tl_new_team_get_scores(ucc_base_team_t   *tl_team,
 }
 ```
 Firstly, you define default range with default UCC_TL_NEW_DEFAULT_SCORE (score must be defined in tl_new.h and must differ from default scores of other TLs). Secondly, function applies change to the score parsing UCC_TL_NEW_TUNE param.
+
+### tl_new_coll.h
+this file usually contains the definition of TL task data structure, like
+```
+typedef struct ucc_tl_new_task {
+    ucc_coll_task_t   super;
+    uint32_t          tl_specific_task_field;
+} ucc_tl_new_task_t;
+```
+For example you can look at tl_ucp_coll.h
+### tl_new_coll.c
+This one contains the data path (fast one). In UCC data path consists of 4 phases:
+1. Request initialization. User fills the ucc_coll_args_t structure that describes the collective and colls ucc_collective_init(args, team, &req). User gets ucc_coll_req_t request as output. At this stage the buffers ownership is still on the users side.
+2. User posts the collective. There are 2 ways to do that: (i) post for immediate execution using ucc_collective_post(req); or (ii) post for potentially deferred execution using ucc_collective_triggered_post(ee, req). After that the buffer ownership goes to UCC.
+3. During 3rd phase user must check the completeness of the request using ucc_collective_test(req). At the same time user must guarantee a progress of ucc context for the given request. e.g.
+```
+while (UCC_OK != (status = ucc_collective_test(req))) {
+    if (status < 0) {
+        /* handle error */
+        ucc_collective_finalize(req);
+        break;
+    }
+    ucc_context_progress(ucc_context);
+}
+```
+4. When the request is completed user cleans it up calling ucc_collective_finalize(req);
+
+This phases are translated to TL level as follows.
+When ucc_collective_init is called by user then CORE level of UCC will to the basic CL/TL selection and eventually TL init function will be called. The function that was provided by TL for its coll_score data struct (see above). In this example it is : ucc_tl_new_coll_init.
+
+This function must allocate TL level request: ucc_tl_new_task_t and return it. This request (task) always inherits from the ucc_coll_task_t (which in turn inherits from ucc_coll_req_t - what user has to deal with). It has 4 function pointers that TL should set:
+- post, function that is called once when the collective starts
+- triggered_post, function that is called when user calls ucc_collective_triggered_post. TL can use default common implementation ucc_collective_triggered_post from CORE if it is required. TL/NCCL, for example, does not need that since it can use CUDA streams natively. 
+- finalize, used to cleanup TL task
+- progress, a function executed multiple times until request completes. This function is called as part of ucc_context_progress implementation.
+
+Simple stub for ucc_tl_new_coll_init:
+```
+ucc_status_t ucc_tl_new_coll_init(ucc_base_coll_args_t *coll_args,
+                                    ucc_base_team_t *team,
+                                    ucc_coll_task_t **task_h)
+{
+    ucc_tl_new_context_t *ctx  = ucc_derived_of(team->context,  ucc_tl_new_context_t);
+    ucc_tl_new_task_t *task;
+    ucc_status_t         status;
+
+    /* having mpool of tasks on TL context is common. see tl/sharp for example */
+    task = ucc_mpool_get(&ctx->req_mp);
+    /* main task init fn */
+    ucc_coll_task_init(&task->super, coll_args, team);
+    /* setting finalize callback - it will return task to mpool */
+    task->super.finalize       = ucc_tl_new_coll_finalize;
+    /* taking triggered post implementation from core */
+    task->super.triggered_post = ucc_collective_triggered_post;
+
+    /* Checking supported coll_types and performing alg specific 
+       task initialization. Main thing is to set alg specific post/progress functions */
+    switch (coll_args->args.coll_type)
+    {
+    case UCC_COLL_TYPE_ALLREDUCE:
+        status = ucc_tl_new_allreduce_init(task);
+        break;
+    case UCC_COLL_TYPE_BARRIER:
+        status = ucc_tl_new_barrier_init(task);
+        break;
+    default:
+        tl_error(UCC_TASK_LIB(task),
+                 "collective %d is not supported by tl",
+                 coll_args->args.coll_type);
+        status = UCC_ERR_NOT_SUPPORTED;
+    }
+    if (status != UCC_OK) {
+        goto free_task;
+    }
+
+    tl_info(UCC_TASK_LIB(task), "init coll task %p", task);
+    *task_h = &task->super;
+    return status;
+
+free_task:
+    ucc_mpool_put(task);
+    return status;
+}
+```
+
+Examlpe of tl_new_allreduce_init function:
+```
+ucc_status_t ucc_tl_new_allreduce_init(ucc_tl_sharp_task_t *task)
+{
+    ucc_coll_args_t *args = &TASK_ARGS(task);
+
+    task->super.post     = ucc_tl_new_allreduce_start;
+    task->super.progress = ucc_tl_new_collective_progress;
+    return UCC_OK;
+}
+```
+
+Example of start function:
+```
+ucc_status_t ucc_tl_new_allreduce_start(ucc_coll_task_t *coll_task)
+{
+    ucc_tl_new_task_t          *task  = ucc_derived_of(coll_task, ucc_tl_sharp_task_t);
+    ucc_tl_new_team_t          *team  = TASK_TEAM(task);
+    ucc_coll_args_t              *args  = &TASK_ARGS(task);
+
+    task->super.super.status = UCC_INPROGRESS;
+    if (UCC_INPROGRESS == ucc_tl_new_allreduce_progress(coll_task)) {
+        ucc_progress_enqueue(UCC_TL_CORE_CTX(team)->pq, &task->super);
+        return UCC_OK;
+    }
+
+    return ucc_task_complete(coll_task);
+}
+```
+Key moments in the start function:
+- Request (task) status is set to UCC_INPROGRESS
+- If collective is not completed immediately then it must be enqueued into the progress queue of the current context
+- Otherwise (and always when collective completes) tl must call ucc_task_complete(task).
+
+The progress function:
+```
+ucc_status_t ucc_tl_new_allreduce_progress(ucc_coll_task_t *coll_task)
+{
+    ucc_tl_new_task_t *task  = ucc_derived_of(coll_task, ucc_tl_new_task_t);
+
+    /* DO progressing of your collective.
+       For example: tl/ucp which implements collectives using p2p would do all of the 
+                    algorithms logic here: posting send/recv, polling their completions etc
+                    tl/sharp which uses 3rd party library libsharp_coll can just test the libsharp_coll request here
+                    tl/nccl similarly checks the state of NCCL coll (e.g. by querying the event written to the stream
+                    right after coll start)
+    */
+
+    if (COLLECTIVE_IS_DONE) {
+        /* mark request as done */
+        coll_task->super.status = UCC_OK;
+    }
+    return coll_task->super.status;
+}
+```
