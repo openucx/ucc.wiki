@@ -36,9 +36,13 @@ Each qualifier is optional. The only requirement is that either "score" or "alg"
  * UCC_TL_UCP_TUNE=bcast:0-4K:cuda:0,bcast:65k-1M:[25-100]:cuda:inf - disable UCP bcast on cuda buffers for msg sizes 0-4K and force UCP bcast on cuda buffers for msg sizes 65K-1M only for teams with 25-100 ranks
  * UCC_TL_UCP_TUNE=allreduce:0-4K:@0,allreduce:4K-inf:@sra_knomial - for TL_UCP set allreduce algorithm to 0 for msg range 0-4K and to 1 (sra_knomial) for 4k-inf.
 
-### 7. What are dependencies for UCC?
+### 7. What are the dependencies for UCC?
 
 It depends on the system configuration, the workload that uses UCC, and TLs/CLs the user wants to enable. 
  * UCX
  * NCCL
  * Doxygen
+
+### 8. How to compile all TLs? 
+
+### 9. How to compile a specific TL?
