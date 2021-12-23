@@ -44,5 +44,7 @@ It depends on the system configuration, the workload that uses UCC, and TLs/CLs 
  * Doxygen
 
 ### 8. How to compile all TLs? 
+All available TLs are compiled by default (--with-tls=all)
 
 ### 9. How to compile a specific TL?
+User can specify a list of specific TLs to be compiled --with-tls=<tls1_name>,<tls2_name>. E.g. --with-tls=ucp.
