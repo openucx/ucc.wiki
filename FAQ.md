@@ -47,4 +47,4 @@ It depends on the system configuration, the workload that uses UCC, and TLs/CLs 
 All available TLs are compiled by default (--with-tls=all)
 
 ### 9. How to compile a specific TL?
-User can specify a list of specific TLs to be compiled --with-tls=<tls1_name>,<tls2_name>. E.g. --with-tls=ucp.
+User can specify a list of specific TLs to be compiled, e.g. --with-tls=ucp: enables the only "ucp" tl build; --with-tls=sharp,nccl: enables build of tl/sharp and tl/nccl
