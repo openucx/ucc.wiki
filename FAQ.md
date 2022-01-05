@@ -9,6 +9,8 @@
 [9. How to compile a specific TL?](#9-how-to-compile-a-specific-tl)  
 [10. How to compile and run UCC with OpenSHMEM Applications?](#10-how-to-compile-and-run-ucc-with-openshmem-applications)  
 
+***
+
 ### 1. What is UCC?
 
   UCC is a collective communication operations API and library that is flexible, complete, and feature-rich for current and emerging programming models and runtimes.
