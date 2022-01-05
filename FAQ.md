@@ -1,8 +1,19 @@
+[1. What is UCC?](#1-what-is-ucc)   
+[2. What are the important components of UCC reference implementation?](#2-what-are-important-components-of-ucc-reference-implementation)  
+[3. How can I participate?](#3-how-can-i-participate)  
+[4. How to compile and run UCC with Open MPI?](#4-how-to-compile-and-run-ucc-with-open-mpi)  
+[5. How to compile and run UCC with PyTorch?](#5-how-to-compile-and-run-ucc-with-pytorch)  
+[6. What is TL scoring and how to select a certain TL?](#6-what-is-tl-scoring-and-how-to-select-a-certain-tl)  
+[7. What are the dependencies for UCC?](#7-what-are-the-dependencies-for-ucc)  
+[8. How to compile all TLs?](#8-how-to-compile-all-tls)  
+[9. How to compile a specific TL?](#9-how-to-compile-a-specific-tl)  
+[10. How to compile and run UCC with OpenSHMEM Applications?](#10-how-to-compile-and-run-ucc-with-openshmem-applications)  
+
 ### 1. What is UCC?
 
   UCC is a collective communication operations API and library that is flexible, complete, and feature-rich for current and emerging programming models and runtimes.
 
-### 2. What are important components of UCC reference implementation?
+### 2. What are the important components of UCC reference implementation?
 
 Please refer https://github.com/openucx/ucc/blob/master/docs/images/ucc_components.png
 
@@ -13,7 +24,7 @@ Please refer https://github.com/openucx/ucc/blob/master/docs/images/ucc_componen
 
 ### 4. How to compile and run UCC with Open MPI?
 
-Please refer : https://github.com/openucx/ucc#open-mpi-and-ucc-collectives
+Please refer: https://github.com/openucx/ucc#open-mpi-and-ucc-collectives
 
 ### 5. How to compile and run UCC with PyTorch?
 ### 6. What is TL scoring and how to select a certain TL? 
