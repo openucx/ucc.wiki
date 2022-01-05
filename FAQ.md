@@ -48,3 +48,19 @@ All available TLs are compiled by default (--with-tls=all)
 
 ### 9. How to compile a specific TL?
 User can specify a list of specific TLs to be compiled, e.g. --with-tls=ucp: enables the only "ucp" tl build; --with-tls=sharp,nccl: enables build of tl/sharp and tl/nccl
+
+### 10. How to compile and run UCC with OpenSHMEM Applications?
+
+For compilation instructions using OSHMEM with Open-MPI, please refer to: https://github.com/openucx/ucc#open-mpi-and-ucc-collectives
+
+To run OpenSHMEM applications:
+
+```sh
+$ oshrun -np 2 --mca scoll_ucc_enable 1 --mca scoll_ucc_priority 100 ./my_openshmem_app
+```
+
+To run OpenSHMEM applications with one-sided collectives (i.e., Alltoall):
+
+```sh
+$ oshrun -np 2 --mca scoll_ucc_enable 1 --mca scoll_ucc_priority 100 -x UCC_TL_UCP_TUNE=alltoall:0-inf:@onesided ./my_openshmem_app
+```
