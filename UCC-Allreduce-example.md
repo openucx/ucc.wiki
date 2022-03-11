@@ -131,8 +131,6 @@ int main (int argc, char **argv) {
     };
 
     UCC_CHECK(ucc_context_config_read(lib, NULL, &ctx_config));
-    /* UCC_CHECK(ucc_context_config_modify(ctx_config, "TLS", &lib_config));     */
-
     UCC_CHECK(ucc_context_create(lib, &ctx_params, ctx_config, &ctx));
     ucc_context_config_release(ctx_config);
 
