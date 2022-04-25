@@ -30,6 +30,9 @@ Please refer https://github.com/openucx/ucc/blob/master/docs/images/ucc_componen
 Please refer: https://github.com/openucx/ucc#open-mpi-and-ucc-collectives
 
 ### 5. How to compile and run UCC with PyTorch?
+
+Please refer to [PyTorch ProcessGroup UCC backend](https://github.com/facebookresearch/torch_ucc) for details
+
 ### 6. What is TL scoring and how to select a certain TL? 
 
 `env var pattern: UCC_<TL/CL>_<NAME>_TUNE=token1#token2#...#tokenn, '#'` separated list of tokens
