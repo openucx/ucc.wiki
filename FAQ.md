@@ -8,7 +8,8 @@
 [8. How to compile all TLs?](#8-how-to-compile-all-tls)  
 [9. How to compile a specific TL?](#9-how-to-compile-a-specific-tl)  
 [10. How to compile and run UCC with OpenSHMEM Applications?](#10-how-to-compile-and-run-ucc-with-openshmem-applications)  
-[11. How to implement new TL for UCC?](https://github.com/openucx/ucc/wiki/TL)
+[11. How to implement new TL for UCC?](https://github.com/openucx/ucc/wiki/TL)  
+[12. Where I can find a simple UCC example?](https://github.com/openucx/ucc/wiki/UCC-Allreduce-example)
 
 ***
 
@@ -81,3 +82,4 @@ To run OpenSHMEM applications with one-sided collectives (i.e., Alltoall):
 ```sh
 $ oshrun -np 2 --mca scoll_ucc_enable 1 --mca scoll_ucc_priority 100 -x UCC_TL_UCP_TUNE=alltoall:0-inf:@onesided ./my_openshmem_app
 ```
+
