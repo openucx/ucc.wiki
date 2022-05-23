@@ -9,7 +9,8 @@
 [9. How to compile a specific TL?](#9-how-to-compile-a-specific-tl)  
 [10. How to compile and run UCC with OpenSHMEM Applications?](#10-how-to-compile-and-run-ucc-with-openshmem-applications)  
 [11. How to implement new TL for UCC?](https://github.com/openucx/ucc/wiki/TL)  
-[12. Where I can find a simple UCC example?](https://github.com/openucx/ucc/wiki/UCC-Allreduce-example)
+[12. Where I can find a simple UCC example?](https://github.com/openucx/ucc/wiki/UCC-Allreduce-example)  
+[13. How to configure UCC components with configuration file and priority?]()
 
 ***
 
@@ -83,3 +84,29 @@ To run OpenSHMEM applications with one-sided collectives (i.e., Alltoall):
 $ oshrun -np 2 --mca scoll_ucc_enable 1 --mca scoll_ucc_priority 100 -x UCC_TL_UCP_TUNE=alltoall:0-inf:@onesided ./my_openshmem_app
 ```
 
+### 13. UCC configuration file and priority
+
+The UCC configuration file (ucc.conf) provides a unified way of tailoring the behavior of UCC components - CLs, TLs, and ECs. The configuration file can contain any UCC variables of the format VAR = VALUE
+
+**Example**
+
+**Selecting a hierarchy CL**
+
+UCC_CLS=hier
+
+**Selecting a UCP TL**
+
+UCC_TLS=ucp
+
+**Selecting an algorithm **
+
+UCC_TL_SHARP_TUNE=allreduce:inf
+
+**Log info**
+
+UCC_TL_UCP_LOG_LEVEL=INFO
+
+When multiple configuration files are found in the runtime environment, the priority is as follows:
+1. The file available found via environment variable UCC_CONFIG_FILE 
+2. ucc.conf file in the $HOME
+3. ucc.conf found in the install <ucc_install_dir>/share/ucc.conf
