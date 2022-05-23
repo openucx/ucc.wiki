@@ -92,19 +92,19 @@ The UCC configuration file (ucc.conf) provides a unified way of tailoring the be
 
 **Selecting a hierarchy CL**
 
-UCC_CLS=hier
+`UCC_CLS=hier`
 
 **Selecting a UCP TL**
 
-UCC_TLS=ucp
+`UCC_TLS=ucp`
 
-**Selecting an algorithm **
+**Selecting an algorithm**
 
-UCC_TL_SHARP_TUNE=allreduce:inf
+`UCC_TL_SHARP_TUNE=allreduce:inf`
 
 **Log info**
 
-UCC_TL_UCP_LOG_LEVEL=INFO
+`UCC_TL_UCP_LOG_LEVEL=INFO`
 
 When multiple configuration files are found in the runtime environment, the priority is as follows:
 1. The file available found via environment variable UCC_CONFIG_FILE 
