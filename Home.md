@@ -4,7 +4,7 @@ Welcome to the UCC wiki.  This wiki is used to organize the UCC community and pr
 
 # Documents
 * [UCC specification](https://github.com/manjugv/ucc_wg_public/blob/6346dc1d221f74fd422d072fe8f58420c699de75/docs/ucc_v1.0_25june2021.pdf) (built from current repo)
-* [Roadmap](https://github.com/manjugv/ucc_wg_public/blob/6346dc1d221f74fd422d072fe8f58420c699de75/slides/ucc_release_roadmap_25june2021.pdf)
+* [v1.0 Release Roadmap](https://github.com/manjugv/ucc_wg_public/blob/6346dc1d221f74fd422d072fe8f58420c699de75/slides/ucc_release_roadmap_25june2021.pdf)
 
 # Working Group
 
