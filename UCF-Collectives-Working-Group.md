@@ -22,14 +22,9 @@ On Wednesdays 10:00 AM PT
 * Conference ID: 830 621 153# 
 
 ______________________________________________________________________________ 
-## Active Topics 
 
-* [UCC Collectives API](https://github.com/manjugv/ucc_wg_public/blob/master/docs/UCC_V1.0_API_Draft_gorentla.pdf)
-* PR and Issues
-
-## Experimental Implementations 
-* XUCG Collectives (https://github.com/openucx/xucg)
-* XCCL Collectives (https://github.com/openucx/xccl) 
+## Reference implementation
+https://github.com/openucx/ucc
 
 ## UCC Virtual F2F (May 11-13th, 18-19th)
 [[UCC Virtual F2F-Meeting Information]]
