@@ -8,7 +8,6 @@ Welcome to the UCC wiki.  This wiki is used to organize the UCC community and pr
 
 # Working Group
 
-The collectives working group focusses on developing collectives’ interfaces and its library implementation that is flexible, complete, and feature-rich for current and emerging programming models and runtimes.
+The collectives working group focuses on developing collectives’ interfaces and its library implementation that is flexible, complete, and feature-rich for current and emerging programming models and runtimes.
 
-* Manjunath Gorentla Venkata (NVIDIA)(Co-chair)
-* Alex Margolin (Huawei)(Vice Chair)
+[Working Group Info](https://github.com/openucx/ucc/wiki/UCF-Collectives-Working-Group)
