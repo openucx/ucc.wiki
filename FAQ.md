@@ -10,8 +10,8 @@
 [10. How to compile and run UCC with OpenSHMEM Applications?](#10-how-to-compile-and-run-ucc-with-openshmem-applications)  
 [11. How to implement new TL for UCC?](https://github.com/openucx/ucc/wiki/TL)  
 [12. Where I can find a simple UCC example?](https://github.com/openucx/ucc/wiki/UCC-Allreduce-example)  
-[13. How to configure UCC components with configuration file and priority?](https://github.com/openucx/ucc/wiki/FAQ#13-ucc-configuration-file-and-priority)
-
+[13. How to configure UCC components with configuration file and priority?](https://github.com/openucx/ucc/wiki/FAQ#13-ucc-configuration-file-and-priority)  
+[14. Where can I find more details about the API and more UCC documentation?](https://openucx.github.io/ucc/)
 ***
 
 ### 1. What is UCC?
@@ -107,6 +107,7 @@ The UCC configuration file (ucc.conf) provides a unified way of tailoring the be
 `UCC_TL_UCP_LOG_LEVEL=INFO`
 
 When multiple configuration files are found in the runtime environment, the priority is as follows:
-1. The file available found via environment variable UCC_CONFIG_FILE 
+1. The file available via the environment variable UCC_CONFIG_FILE 
 2. ucc.conf file in the $HOME
 3. ucc.conf found in the install <ucc_install_dir>/share/ucc.conf
+
