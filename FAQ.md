@@ -33,7 +33,7 @@ Please refer: https://github.com/openucx/ucc#open-mpi-and-ucc-collectives
 
 ### 5. How to compile and run UCC with PyTorch?
 
-Please refer to [PyTorch ProcessGroup UCC backend](https://github.com/facebookresearch/torch_ucc) for details
+UCC is available as internal ProcessGroup backend starting from PyTorch 2.0 release. Please refer to [PyTorch ProcessGroup UCC backend](https://github.com/facebookresearch/torch_ucc) for details on how to use UCC with earlier releases of PyTorch.
 
 ### 6. What is TL scoring and how to select a certain TL? 
 
