@@ -86,9 +86,9 @@ $ oshrun -np 2 --mca scoll_ucc_enable 1 --mca scoll_ucc_priority 100 -x UCC_TL_U
 
 ### 13. UCC configuration file and priority
 
-The UCC configuration file (ucc.conf) provides a unified way of tailoring the behavior of UCC components - CLs, TLs, and ECs. The configuration file can contain any UCC variables of the format VAR = VALUE
+The UCC configuration file (ucc.conf) provides a unified way of tailoring the behavior of UCC components such as CLs, TLs, and ECs to meet workload needs. It can contain any UCC variables of the format VAR = VALUE
 
-**Example**
+**Examples**
 
 **Selecting a hierarchy CL**
 
@@ -106,8 +106,28 @@ The UCC configuration file (ucc.conf) provides a unified way of tailoring the be
 
 `UCC_TL_UCP_LOG_LEVEL=INFO`
 
-When multiple configuration files are found in the runtime environment, the priority is as follows:
-1. The file available via the environment variable UCC_CONFIG_FILE 
+The VALUE can also specify message size ranges and memory types, i.e: UCC_TL_UCP_ALLREDUCE_KN_RADIX=0-8k:host:8,8k-inf:host:2
+Currently, the implementation supports radices for Allreduce collective in the TL/UCP. However, a similar range can be added for other TLs, and collectives. This will be added as UCC developers or users find the need.
+
+In addition, ucc.conf contains architecture-specific tuning sections for optimal performance. Each section is identified by key-value pairs including vendor, model, team size, processes-per-node, and a number of nodes. For example: [vendor=intel model=skylake team_size=8 ppn=1 nnodes=8]. The specific tuning parameters for that section follow the section title.
+
+**Precedence:**
+
+Command Line and Precedence: If a UCC user sets the UCC variable VALUE in the command line, and also in the configuration file, the VALUE provided in the command line takes precedence. 
+
+Multiple ucc.conf files: When multiple configuration files are found in the runtime environment, the priority is as follows:
+
+1. The file available via the environment variable UCC_CONFIG_FILE
 2. ucc.conf file in the $HOME
 3. ucc.conf found in the install <ucc_install_dir>/share/ucc.conf
+
+**Default ucc.conf files:**
+
+A default version of ucc.conf is available with the HPC-X installation in the <ucc_install_dir>/share directory. Default tuning for TL/UCP Allreduce on multiple architectures (Intel Broadwell, Intell Skylake, AMD Rome) has been researched and added by UCC developers. 
+
+For users who clone the UCC repo, there won't be a default ucc.conf file saved. However, the user can copy an example version of ucc.conf from ucc/contrib/ucc.conf into local install/share/ucc.conf. 
+
+
+The UCC configuration file (ucc.conf) provides a unified way of tailoring the behavior of UCC components - CLs, TLs, and ECs. The configuration file can contain any UCC variables of the format VAR = VALUE
+
 
