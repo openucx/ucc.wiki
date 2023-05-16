@@ -11,7 +11,8 @@
 [11. How to implement new TL for UCC?](https://github.com/openucx/ucc/wiki/TL)  
 [12. Where I can find a simple UCC example?](https://github.com/openucx/ucc/wiki/UCC-Allreduce-example)  
 [13. How to configure UCC components with configuration file and priority?](https://github.com/openucx/ucc/wiki/FAQ#13-ucc-configuration-file-and-priority)  
-[14. Where can I find more details about the API and more UCC documentation?](https://openucx.github.io/ucc/)
+[14. Where can I find more details about the API and more UCC documentation?](https://openucx.github.io/ucc/)  
+[15. How to compile UCC for a specific GPU architecture?](#15-how-to-compile-ucc-for-a-specific-gpu-architecture)  
 ***
 
 ### 1. What is UCC?
@@ -130,4 +131,15 @@ For users who clone the UCC repo, there won't be a default ucc.conf file saved. 
 
 The UCC configuration file (ucc.conf) provides a unified way of tailoring the behavior of UCC components - CLs, TLs, and ECs. The configuration file can contain any UCC variables of the format VAR = VALUE
 
+### 15. How to compile UCC for a specific GPU architecture?
+To compile UCC for a particular GPU architecture, you can use the "./configure" command with appropriate options and specify the "--with-nvcc-gencode" flag. For instance, if you want to compile UCC for the NVIDIA Volta architecture, you can run the following command:
 
+```bash
+./configure --with-nvcc-gencode="-gencode=arch=compute_70,code=sm_70"
+```
+You can also specify multiple GPU architectures using the "--with-nvcc-gencode" flag, as shown below:
+```bash
+./configure --with-nvcc-gencode="-gencode=arch=compute_70,code=sm_70 -gencode=arch=compute_80,code=sm_80"
+```
+
+For more information on the NVCC code generation options, please refer to the documentation at https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html#generate-code-specification-gencode.
