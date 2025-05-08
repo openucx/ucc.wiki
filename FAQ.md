@@ -1,23 +1,29 @@
 [1. What is UCC?](#1-what-is-ucc)   
-[2. What are the important components of UCC reference implementation?](#2-what-are-important-components-of-ucc-reference-implementation)  
-[3. How can I participate?](#3-how-can-i-participate)  
-[4. How to compile and run UCC with Open MPI?](#4-how-to-compile-and-run-ucc-with-open-mpi)  
-[5. How to compile and run UCC with PyTorch?](#5-how-to-compile-and-run-ucc-with-pytorch)  
-[6. What is TL scoring and how to select a certain TL?](#6-what-is-tl-scoring-and-how-to-select-a-certain-tl)  
-[7. What are the dependencies for UCC?](#7-what-are-the-dependencies-for-ucc)  
-[8. How to compile all TLs?](#8-how-to-compile-all-tls)  
-[9. How to compile a specific TL?](#9-how-to-compile-a-specific-tl)  
-[10. How to compile and run UCC with OpenSHMEM Applications?](#10-how-to-compile-and-run-ucc-with-openshmem-applications)  
-[11. How to implement new TL for UCC?](https://github.com/openucx/ucc/wiki/TL)  
-[12. Where I can find a simple UCC example?](https://github.com/openucx/ucc/wiki/UCC-Allreduce-example)  
-[13. How to configure UCC components with configuration file and priority?](https://github.com/openucx/ucc/wiki/FAQ#13-ucc-configuration-file-and-priority)  
-[14. Where can I find more details about the API and more UCC documentation?](https://openucx.github.io/ucc/)  
-[15. How to compile UCC for a specific GPU architecture?](#15-how-to-compile-ucc-for-a-specific-gpu-architecture)  
+[2. When is UCC released?](#2-ucc-release-schedule)   
+[3. What are the important components of UCC reference implementation?](#3-what-are-important-components-of-ucc-reference-implementation)  
+[4. How can I participate?](#4-how-can-i-participate)  
+[5. How to compile and run UCC with Open MPI?](#5-how-to-compile-and-run-ucc-with-open-mpi)  
+[6. How to compile and run UCC with PyTorch?](#6-how-to-compile-and-run-ucc-with-pytorch)  
+[7. What is TL scoring and how to select a certain TL?](#7-what-is-tl-scoring-and-how-to-select-a-certain-tl)  
+[8. What are the dependencies for UCC?](#8-what-are-the-dependencies-for-ucc)  
+[9. How to compile all TLs?](#9-how-to-compile-all-tls)  
+[10. How to compile a specific TL?](#10-how-to-compile-a-specific-tl)  
+[11. How to compile and run UCC with OpenSHMEM Applications?](#11-how-to-compile-and-run-ucc-with-openshmem-applications)  
+[12. How to implement new TL for UCC?](https://github.com/openucx/ucc/wiki/TL)  
+[13. Where I can find a simple UCC example?](https://github.com/openucx/ucc/wiki/UCC-Allreduce-example)  
+[14. How to configure UCC components with configuration file and priority?](https://github.com/openucx/ucc/wiki/FAQ#14-ucc-configuration-file-and-priority)  
+[15. Where can I find more details about the API and more UCC documentation?](https://openucx.github.io/ucc/)  
+[16. How to compile UCC for a specific GPU architecture?](#16-how-to-compile-ucc-for-a-specific-gpu-architecture)  
 ***
 
 ### 1. What is UCC?
 
   UCC is a collective communication operations API and library that is flexible, complete, and feature-rich for current and emerging programming models and runtimes.
+
+### 2. What is the UCC release schedule?
+  UCC's release schedule is aligned with HPC-X release schedule and follows a quarterly timeline.  
+  The specific dates vary, but are generally during the last week of January, April, July, and October.   
+  UCC will branch roughly 2-3 weeks before each release.  
 
 ### 2. What are the important components of UCC reference implementation?
 
